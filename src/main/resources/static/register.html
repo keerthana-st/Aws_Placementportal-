@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration — PlacementPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="pp-auth-page">
+
+<nav class="navbar bg-white border-bottom">
+    <div class="container py-1">
+        <a class="pp-brand fs-5" href="index.html">
+            <span class="pp-brand-icon"><i class="bi bi-mortarboard-fill"></i></span>
+            PlacementPortal
+        </a>
+        <a href="login.html" class="btn btn-outline-primary btn-sm px-3">Already registered? Login</a>
+    </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+    <div class="pp-auth-card p-4 p-md-5 mx-auto" style="max-width: 920px;">
+        <div class="mb-4">
+            <h1 class="h3 fw-bold mb-1">Student Registration</h1>
+            <p class="text-secondary small mb-0">Complete all required details to activate your placement profile.</p>
+        </div>
+
+        <div id="reg-alert" class="alert d-none py-2 small" role="alert"></div>
+
+        <form id="register-form" novalidate>
+            <!-- 1. Personal Information -->
+            <h6 class="fw-bold text-primary text-uppercase small mb-3 border-bottom pb-2">
+                <i class="bi bi-person me-1"></i>1. Personal Information
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="fullName" class="form-label small fw-semibold">Full Name *</label>
+                    <input type="text" id="fullName" class="form-control" required maxlength="100" autocomplete="name">
+                    <div class="pp-field-error">Full name is required.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="registerNumber" class="form-label small fw-semibold">Register Number *</label>
+                    <input type="text" id="registerNumber" class="form-control" required maxlength="30">
+                    <div class="pp-field-error">Register number is required.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label small fw-semibold">Email Address *</label>
+                    <span class="pp-field-hint">Format: name@college.edu</span>
+                    <input type="email" id="email" class="form-control" required maxlength="150" autocomplete="email">
+                    <div class="pp-field-error">Enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="mobileNumber" class="form-label small fw-semibold">Mobile Number *</label>
+                    <span class="pp-field-hint">10 to 15 digits without spaces</span>
+                    <input type="tel" id="mobileNumber" class="form-control" required pattern="^[0-9]{10,15}$" inputmode="numeric">
+                    <div class="pp-field-error">Enter 10 to 15 numeric digits.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="dateOfBirth" class="form-label small fw-semibold">Date of Birth *</label>
+                    <input type="date" id="dateOfBirth" class="form-control" required>
+                    <div class="pp-field-error">Date of birth is required.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="gender" class="form-label small fw-semibold">Gender *</label>
+                    <select id="gender" class="form-select" required>
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="pp-field-error">Please select a gender.</div>
+                </div>
+                <div class="col-md-4">
+                    <label for="city" class="form-label small fw-semibold">City *</label>
+                    <input type="text" id="city" class="form-control" required maxlength="100">
+                    <div class="pp-field-error">City is required.</div>
+                </div>
+            </div>
+
+            <!-- 2. Account Security -->
+            <h6 class="fw-bold text-primary text-uppercase small mb-3 border-bottom pb-2">
+                <i class="bi bi-lock me-1"></i>2. Account Security
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="password" class="form-label small fw-semibold">Password *</label>
+                    <span class="pp-field-hint">8 to 72 characters</span>
+                    <input type="password" id="password" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password">
+                    <div class="pp-field-error">Password must contain 8 to 72 characters.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="confirmPassword" class="form-label small fw-semibold">Confirm Password *</label>
+                    <span class="pp-field-hint">Must match your password</span>
+                    <input type="password" id="confirmPassword" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password">
+                    <div class="pp-field-error">Please confirm your password.</div>
+                </div>
+            </div>
+
+            <!-- 3. Educational Details -->
+            <h6 class="fw-bold text-primary text-uppercase small mb-3 border-bottom pb-2">
+                <i class="bi bi-mortarboard me-1"></i>3. Educational Information
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="collegeName" class="form-label small fw-semibold">College Name *</label>
+                    <input type="text" id="collegeName" class="form-control" required maxlength="150">
+                    <div class="pp-field-error">College name is required.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="degree" class="form-label small fw-semibold">Degree *</label>
+                    <select id="degree" class="form-select" required>
+                        <option value="">Select</option>
+                        <option value="B.E">B.E</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="BCA">BCA</option>
+                        <option value="M.E">M.E</option>
+                        <option value="M.Tech">M.Tech</option>
+                        <option value="MCA">MCA</option>
+                        <option value="M.Sc">M.Sc</option>
+                    </select>
+                    <div class="pp-field-error">Degree is required.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="department" class="form-label small fw-semibold">Department *</label>
+                    <select id="department" class="form-select" required>
+                        <option value="">Select</option>
+                        <option value="CSE">CSE</option>
+                        <option value="IT">IT</option>
+                        <option value="ECE">ECE</option>
+                        <option value="EEE">EEE</option>
+                        <option value="MECH">MECH</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="AI&DS">AI&amp;DS</option>
+                        <option value="AIML">AIML</option>
+                        <option value="MCA">MCA</option>
+                    </select>
+                    <div class="pp-field-error">Department is required.</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="admissionYear" class="form-label small fw-semibold">Admission Year *</label>
+                    <input type="number" id="admissionYear" class="form-control" required min="2000" max="2100" placeholder="2022">
+                </div>
+                <div class="col-md-3">
+                    <label for="graduationYear" class="form-label small fw-semibold">Graduation Year *</label>
+                    <input type="number" id="graduationYear" class="form-control" required min="2000" max="2100" placeholder="2026">
+                </div>
+                <div class="col-md-3">
+                    <label for="currentSemester" class="form-label small fw-semibold">Current Semester *</label>
+                    <input type="number" id="currentSemester" class="form-control" required min="1" max="12" placeholder="8">
+                </div>
+                <div class="col-md-3">
+                    <label for="cgpa" class="form-label small fw-semibold">Current CGPA (0–10) *</label>
+                    <input type="number" id="cgpa" class="form-control" required min="0" max="10" step="0.01" placeholder="8.45">
+                </div>
+                <div class="col-md-3">
+                    <label for="tenthPercentage" class="form-label small fw-semibold">10th % *</label>
+                    <input type="number" id="tenthPercentage" class="form-control" required min="0" max="100" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="tenthBoard" class="form-label small fw-semibold">10th Board *</label>
+                    <input type="text" id="tenthBoard" class="form-control" required placeholder="State Board / CBSE">
+                </div>
+                <div class="col-md-3">
+                    <label for="twelfthPercentage" class="form-label small fw-semibold">12th % *</label>
+                    <input type="number" id="twelfthPercentage" class="form-control" required min="0" max="100" step="0.01">
+                </div>
+                <div class="col-md-3">
+                    <label for="twelfthBoard" class="form-label small fw-semibold">12th Board *</label>
+                    <input type="text" id="twelfthBoard" class="form-control" required placeholder="State Board / CBSE">
+                </div>
+            </div>
+
+            <!-- 4. Placement & Social -->
+            <h6 class="fw-bold text-primary text-uppercase small mb-3 border-bottom pb-2">
+                <i class="bi bi-briefcase me-1"></i>4. Placement Eligibility &amp; Links
+            </h6>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label for="activeBacklogs" class="form-label small fw-semibold">Active Backlogs *</label>
+                    <input type="number" id="activeBacklogs" class="form-control" required min="0" value="0">
+                </div>
+                <div class="col-md-4">
+                    <label for="arrearHistory" class="form-label small fw-semibold">Arrear History Count *</label>
+                    <input type="number" id="arrearHistory" class="form-control" required min="0" value="0">
+                </div>
+                <div class="col-md-4">
+                    <label for="educationGapYears" class="form-label small fw-semibold">Education Gap (Years) *</label>
+                    <input type="number" id="educationGapYears" class="form-control" required min="0" value="0">
+                </div>
+                <div class="col-md-6">
+                    <label for="linkedInUrl" class="form-label small fw-semibold">LinkedIn URL (optional)</label>
+                    <input type="url" id="linkedInUrl" class="form-control" placeholder="https://www.linkedin.com/in/yourname">
+                </div>
+                <div class="col-md-6">
+                    <label for="githubUrl" class="form-label small fw-semibold">GitHub URL (optional)</label>
+                    <input type="url" id="githubUrl" class="form-control" placeholder="https://github.com/yourname">
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pt-2">
+                <span class="small text-secondary">Already have an account? <a href="login.html" class="fw-semibold text-decoration-none">Sign in</a></span>
+                <button type="submit" id="reg-btn" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-check2-circle me-1"></i>Create Student Account
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+    const form = document.getElementById('register-form');
+    const alertBox = document.getElementById('reg-alert');
+    const regBtn = document.getElementById('reg-btn');
+
+    function showAlert(msg, type = 'danger') {
+        alertBox.className = `alert alert-${type} py-2 small`;
+        alertBox.textContent = msg;
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox.classList.add('d-none');
+
+        if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+        }
+
+        const pw = document.getElementById('password').value;
+        const cpw = document.getElementById('confirmPassword').value;
+        if (pw !== cpw) {
+            showAlert('Password and confirm password do not match.');
+            return;
+        }
+
+        const admYear = Number(document.getElementById('admissionYear').value);
+        const gradYear = Number(document.getElementById('graduationYear').value);
+        if (gradYear <= admYear) {
+            showAlert('Graduation year must be greater than admission year.');
+            return;
+        }
+
+        const body = {
+            fullName: document.getElementById('fullName').value.trim(),
+            registerNumber: document.getElementById('registerNumber').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            mobileNumber: document.getElementById('mobileNumber').value.trim(),
+            dateOfBirth: document.getElementById('dateOfBirth').value,
+            gender: document.getElementById('gender').value,
+            city: document.getElementById('city').value.trim(),
+            password: pw,
+            confirmPassword: cpw,
+            collegeName: document.getElementById('collegeName').value.trim(),
+            degree: document.getElementById('degree').value,
+            department: document.getElementById('department').value,
+            admissionYear: admYear,
+            graduationYear: gradYear,
+            currentSemester: Number(document.getElementById('currentSemester').value),
+            cgpa: Number(document.getElementById('cgpa').value),
+            tenthPercentage: Number(document.getElementById('tenthPercentage').value),
+            tenthBoard: document.getElementById('tenthBoard').value.trim(),
+            twelfthPercentage: Number(document.getElementById('twelfthPercentage').value),
+            twelfthBoard: document.getElementById('twelfthBoard').value.trim(),
+            activeBacklogs: Number(document.getElementById('activeBacklogs').value),
+            arrearHistory: Number(document.getElementById('arrearHistory').value),
+            educationGapYears: Number(document.getElementById('educationGapYears').value),
+            linkedInUrl: PP.blankToNull(document.getElementById('linkedInUrl').value),
+            githubUrl: PP.blankToNull(document.getElementById('githubUrl').value)
+        };
+
+        regBtn.disabled = true;
+        regBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Registering...';
+
+        try {
+            const res = await PP.request('/api/students/register', {
+                method: 'POST',
+                skipAuth: true,
+                skipAuthRedirect: true,
+                body: JSON.stringify(body)
+            });
+            showAlert(`${res.message || 'Registered successfully!'} Redirecting to login...`, 'success');
+            PP.showToast('Account created successfully!', 'success');
+            setTimeout(() => { window.location.href = 'login.html'; }, 1400);
+        } catch (err) {
+            showAlert(err.message || 'Registration failed.');
+        } finally {
+            regBtn.disabled = false;
+            regBtn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Create Student Account';
+        }
+    });
+</script>
+</body>
+</html>

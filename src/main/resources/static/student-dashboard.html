@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard — PlacementPortal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="pp-shell">
+    <div class="pp-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="pp-sidebar" id="sidebar">
+        <div class="pp-sidebar-header">
+            <a class="pp-brand fs-6" href="index.html">
+                <span class="pp-brand-icon" style="width:32px;height:32px;font-size:.95rem;"><i class="bi bi-mortarboard-fill"></i></span>
+                PlacementPortal
+            </a>
+            <button class="btn btn-sm btn-link text-white d-lg-none p-0" id="close-sidebar" aria-label="Close menu">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <nav class="pp-nav" aria-label="Student navigation">
+            <button class="pp-nav-btn active" data-section="overview"><i class="bi bi-speedometer2"></i>Overview</button>
+            <button class="pp-nav-btn" data-section="jobs"><i class="bi bi-briefcase"></i>Browse Jobs</button>
+            <button class="pp-nav-btn" data-section="applications"><i class="bi bi-file-earmark-check"></i>My Applications</button>
+            <button class="pp-nav-btn" data-section="profile"><i class="bi bi-person-badge"></i>My Profile</button>
+            <button class="pp-nav-btn" data-section="resume"><i class="bi bi-file-earmark-pdf"></i>Resume</button>
+            <button class="pp-nav-btn justify-content-between" data-section="notifications">
+                <span><i class="bi bi-bell me-2"></i>Notifications</span>
+                <span class="badge bg-danger rounded-pill d-none" id="notif-badge">0</span>
+            </button>
+        </nav>
+
+        <div class="pp-sidebar-footer">
+            <div class="small text-white fw-semibold text-truncate" id="sidebar-user-name">Student</div>
+            <div class="small text-white-50 text-truncate mb-3" id="sidebar-user-email">student@college.edu</div>
+            <button class="btn btn-outline-light btn-sm w-100" id="logout-btn">
+                <i class="bi bi-box-arrow-right me-1"></i>Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="pp-main">
+        <header class="pp-topbar">
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-secondary btn-sm d-lg-none" id="open-sidebar" aria-label="Open menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <div>
+                    <h1 class="h5 fw-bold mb-0" id="page-title">Overview</h1>
+                    <div class="small text-muted" id="page-subtitle">Track your placement progress</div>
+                </div>
+            </div>
+            <span class="pp-badge pp-badge-primary d-none d-sm-inline-flex"><i class="bi bi-person-fill"></i>STUDENT</span>
+        </header>
+
+        <main class="pp-content">
+            <!-- SECTION: OVERVIEW -->
+            <section class="pp-section active" id="section-overview">
+                <div class="pp-card p-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-2">
+                        <div>
+                            <h2 class="h6 fw-bold mb-0">Profile Completion</h2>
+                            <span class="small text-secondary" id="completion-hint">Keep your profile and resume updated to maximize eligibility.</span>
+                        </div>
+                        <span class="fw-bold text-primary fs-5" id="completion-pct">0%</span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-primary" id="completion-bar" role="progressbar" style="width: 0%;" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <button class="btn btn-sm btn-outline-primary" data-jump="profile"><i class="bi bi-pencil me-1"></i>Update Profile</button>
+                        <button class="btn btn-sm btn-outline-primary" data-jump="resume" id="resume-cta-btn"><i class="bi bi-upload me-1"></i>Upload Resume</button>
+                        <button class="btn btn-sm btn-primary" data-jump="jobs"><i class="bi bi-search me-1"></i>Explore Jobs</button>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-xl">
+                        <div class="pp-card pp-stat-card">
+                            <div>
+                                <div class="pp-stat-label">Open Jobs</div>
+                                <div class="pp-stat-value" id="st-available">0</div>
+                            </div>
+                            <div class="pp-stat-icon bg-primary-subtle text-primary"><i class="bi bi-briefcase-fill"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="pp-card pp-stat-card">
+                            <div>
+                                <div class="pp-stat-label">Eligible</div>
+                                <div class="pp-stat-value text-success" id="st-eligible">0</div>
+                            </div>
+                            <div class="pp-stat-icon bg-success-subtle text-success"><i class="bi bi-patch-check-fill"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="pp-card pp-stat-card">
+                            <div>
+                                <div class="pp-stat-label">Applied</div>
+                                <div class="pp-stat-value text-info" id="st-applied">0</div>
+                            </div>
+                            <div class="pp-stat-icon bg-info-subtle text-info"><i class="bi bi-send-check-fill"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="pp-card pp-stat-card">
+                            <div>
+                                <div class="pp-stat-label">Shortlisted</div>
+                                <div class="pp-stat-value text-warning" id="st-shortlisted">0</div>
+                            </div>
+                            <div class="pp-stat-icon bg-warning-subtle text-warning"><i class="bi bi-star-fill"></i></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-xl">
+                        <div class="pp-card pp-stat-card">
+                            <div>
+                                <div class="pp-stat-label">Selected</div>
+                                <div class="pp-stat-value text-success" id="st-selected">0</div>
+                            </div>
+                            <div class="pp-stat-icon bg-success-subtle text-success"><i class="bi bi-trophy-fill"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pp-card">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                        <h3 class="h6 fw-bold mb-0">Recent Applications</h3>
+                        <button class="btn btn-sm btn-link text-decoration-none p-0" data-jump="applications">View all</button>
+                    </div>
+                    <div class="pp-table-wrapper">
+                        <table class="pp-table">
+                            <thead>
+                            <tr>
+                                <th>Job Role</th>
+                                <th>Company</th>
+                                <th>Package</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody id="overview-recent-apps"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: JOBS -->
+            <section class="pp-section" id="section-jobs">
+                <div class="pp-card p-3 mb-4">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-5">
+                            <input type="search" id="job-search" class="form-control" placeholder="Search by role, company, skill, or location...">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="job-type-filter" class="form-select">
+                                <option value="">All Job Types</option>
+                                <option value="FULL_TIME">Full Time</option>
+                                <option value="INTERNSHIP">Internship</option>
+                                <option value="PPO">PPO</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 d-flex align-items-center justify-content-md-end">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="eligible-only">
+                                <label class="form-check-label small fw-semibold" for="eligible-only">Eligible roles only</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-3" id="jobs-grid"></div>
+            </section>
+
+            <!-- SECTION: APPLICATIONS -->
+            <section class="pp-section" id="section-applications">
+                <div class="pp-card">
+                    <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h3 class="h6 fw-bold mb-0">Application History</h3>
+                        <select id="app-status-filter" class="form-select form-select-sm" style="width:auto;">
+                            <option value="">All Statuses</option>
+                            <option value="APPLIED">Applied</option>
+                            <option value="SHORTLISTED">Shortlisted</option>
+                            <option value="INTERVIEW_SCHEDULED">Interview Scheduled</option>
+                            <option value="SELECTED">Selected</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="WITHDRAWN">Withdrawn</option>
+                        </select>
+                    </div>
+                    <div class="pp-table-wrapper">
+                        <table class="pp-table">
+                            <thead>
+                            <tr>
+                                <th>Job Role</th>
+                                <th>Company</th>
+                                <th>Package</th>
+                                <th>Applied On</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody id="apps-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: PROFILE -->
+            <section class="pp-section" id="section-profile">
+                <div class="pp-card p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 pb-2 border-bottom">
+                        <div>
+                            <h3 class="h6 fw-bold mb-0">Personal &amp; Academic Profile</h3>
+                            <span class="small text-muted" id="profile-readonly-meta"></span>
+                        </div>
+                    </div>
+
+                    <form id="profile-form" novalidate>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="p-fullName" class="form-label small fw-semibold">Full Name</label>
+                                <input type="text" id="p-fullName" class="form-control" required maxlength="100">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-mobileNumber" class="form-label small fw-semibold">Mobile Number</label>
+                                <input type="tel" id="p-mobileNumber" class="form-control" pattern="^[0-9]{10,15}$">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-dateOfBirth" class="form-label small fw-semibold">Date of Birth</label>
+                                <input type="date" id="p-dateOfBirth" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-gender" class="form-label small fw-semibold">Gender</label>
+                                <select id="p-gender" class="form-select">
+                                    <option value="">Select</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-city" class="form-label small fw-semibold">City</label>
+                                <input type="text" id="p-city" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-degree" class="form-label small fw-semibold">Degree</label>
+                                <input type="text" id="p-degree" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-department" class="form-label small fw-semibold">Department</label>
+                                <input type="text" id="p-department" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="p-currentSemester" class="form-label small fw-semibold">Current Semester</label>
+                                <input type="number" id="p-currentSemester" class="form-control" min="1" max="12">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-admissionYear" class="form-label small fw-semibold">Admission Year</label>
+                                <input type="number" id="p-admissionYear" class="form-control" min="1990" max="2100">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-graduationYear" class="form-label small fw-semibold">Graduation Year</label>
+                                <input type="number" id="p-graduationYear" class="form-control" min="1990" max="2100">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-cgpa" class="form-label small fw-semibold">CGPA</label>
+                                <input type="number" id="p-cgpa" class="form-control" min="0" max="10" step="0.01">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-activeBacklogs" class="form-label small fw-semibold">Active Backlogs</label>
+                                <input type="number" id="p-activeBacklogs" class="form-control" min="0">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-tenthPercentage" class="form-label small fw-semibold">10th %</label>
+                                <input type="number" id="p-tenthPercentage" class="form-control" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-tenthBoard" class="form-label small fw-semibold">10th Board</label>
+                                <input type="text" id="p-tenthBoard" class="form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-twelfthPercentage" class="form-label small fw-semibold">12th %</label>
+                                <input type="number" id="p-twelfthPercentage" class="form-control" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="p-twelfthBoard" class="form-label small fw-semibold">12th Board</label>
+                                <input type="text" id="p-twelfthBoard" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-arrearHistory" class="form-label small fw-semibold">Arrear History</label>
+                                <input type="number" id="p-arrearHistory" class="form-control" min="0">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-educationGapYears" class="form-label small fw-semibold">Education Gap Years</label>
+                                <input type="number" id="p-educationGapYears" class="form-control" min="0">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-linkedInUrl" class="form-label small fw-semibold">LinkedIn URL</label>
+                                <input type="url" id="p-linkedInUrl" class="form-control" placeholder="https://www.linkedin.com/in/...">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-githubUrl" class="form-label small fw-semibold">GitHub URL</label>
+                                <input type="url" id="p-githubUrl" class="form-control" placeholder="https://github.com/...">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-skills" class="form-label small fw-semibold">Skills (comma-separated)</label>
+                                <textarea id="p-skills" class="form-control" rows="2" placeholder="Java, Spring Boot, MySQL, AWS, JavaScript"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="p-certifications" class="form-label small fw-semibold">Certifications</label>
+                                <textarea id="p-certifications" class="form-control" rows="2" placeholder="AWS Cloud Practitioner, Oracle Java SE"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" id="save-profile-btn" class="btn btn-primary px-4">
+                            <i class="bi bi-save me-1"></i>Save Profile
+                        </button>
+                    </form>
+                </div>
+
+                <div class="pp-card p-4 mt-4">
+                    <h3 class="h6 fw-bold mb-1">Change Password</h3>
+                    <p class="small text-muted mb-3">Keep your account secure with a strong password (8–72 characters).</p>
+                    <form id="student-password-form" class="row g-3" novalidate>
+                        <div class="col-md-4">
+                            <label for="sp-current" class="form-label small fw-semibold">Current Password</label>
+                            <input type="password" id="sp-current" class="form-control" required autocomplete="current-password">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sp-new" class="form-label small fw-semibold">New Password</label>
+                            <input type="password" id="sp-new" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sp-confirm" class="form-label small fw-semibold">Confirm New Password</label>
+                            <input type="password" id="sp-confirm" class="form-control" required minlength="8" maxlength="72" autocomplete="new-password">
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" id="student-pw-btn" class="btn btn-outline-primary">
+                                <i class="bi bi-key me-1"></i>Update Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION: RESUME -->
+            <section class="pp-section" id="section-resume">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="pp-card p-4 h-100">
+                            <h3 class="h6 fw-bold mb-1">Upload Resume</h3>
+                            <p class="small text-muted mb-3">Accepted formats: PDF, DOC, DOCX &bull; Maximum size: 5 MB</p>
+                            <div class="pp-dropzone" id="resume-dropzone">
+                                <i class="bi bi-cloud-arrow-up fs-1 text-primary d-block mb-2"></i>
+                                <div class="fw-semibold">Drag &amp; drop your resume here</div>
+                                <div class="small text-muted mb-3">or click below to choose a file</div>
+                                <input type="file" id="resume-file-input" class="d-none" accept=".pdf,.doc,.docx">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="choose-resume-btn">Choose File</button>
+                                <div class="small text-dark fw-medium mt-3" id="selected-file-label"></div>
+                            </div>
+                            <button type="button" class="btn btn-primary mt-3 px-4" id="upload-resume-btn" disabled>
+                                <i class="bi bi-upload me-1"></i>Upload Resume
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="pp-card p-4 h-100">
+                            <h3 class="h6 fw-bold mb-3">Current Active Resume</h3>
+                            <div id="current-resume-box">
+                                <div class="pp-empty">
+                                    <i class="bi bi-file-earmark-x"></i>
+                                    <div class="small">No resume uploaded yet.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: NOTIFICATIONS -->
+            <section class="pp-section" id="section-notifications">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h6 fw-bold mb-0">Alerts &amp; Announcements</h3>
+                    <button class="btn btn-sm btn-outline-primary" id="mark-all-read-btn">
+                        <i class="bi bi-check2-all me-1"></i>Mark all read
+                    </button>
+                </div>
+                <div class="d-flex flex-column gap-2" id="notifications-list"></div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- Apply Job Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="applyModalTitle">Apply for Job</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="apply-job-summary" class="mb-3 small text-secondary"></div>
+                <label for="apply-cover-note" class="form-label small fw-semibold">Cover Note (optional)</label>
+                <textarea id="apply-cover-note" class="form-control" rows="3" maxlength="1000" placeholder="Briefly highlight why you're a strong fit for this role..."></textarea>
+                <div class="small text-muted mt-2"><i class="bi bi-paperclip me-1"></i>Your currently uploaded resume will be attached automatically.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirm-apply-btn">Submit Application</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/student-dashboard.js"></script>
+</body>
+</html>
